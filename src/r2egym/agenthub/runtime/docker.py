@@ -65,7 +65,7 @@ from swebench.harness.constants import (
     TestStatus,
 )
 from swebench.harness.test_spec.test_spec import TestSpec
-from swebench.harness.log_parsers import MAP_REPO_TO_PARSER, get_eval_type
+from swebench.harness.log_parsers import MAP_REPO_TO_PARSER#, get_eval_type
 from swebench.harness.grading import get_eval_tests_report, get_resolution_status
 
 
@@ -1021,8 +1021,8 @@ class DockerRuntime(ExecutionEnvironment):
             PASS_TO_PASS: self.test_spec.PASS_TO_PASS,
         }
         report = get_eval_tests_report(
-            eval_status_map, eval_ref, eval_type=get_eval_type(self.test_spec)
-        )
+            eval_status_map, eval_ref)#, eval_type=get_eval_type(self.test_spec)
+        #)
         success = get_resolution_status(report) == ResolvedStatus.FULL.value
         if get_test_output:
             return success, out

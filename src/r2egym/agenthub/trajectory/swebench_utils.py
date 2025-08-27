@@ -1,5 +1,5 @@
 from swebench.harness.test_spec.test_spec import make_test_spec, TestSpec
-from swebench.harness.log_parsers import MAP_REPO_TO_PARSER, get_eval_type
+from swebench.harness.log_parsers import MAP_REPO_TO_PARSER#, get_eval_type
 from swebench.harness.grading import get_eval_tests_report, get_resolution_status
 
 from swebench.harness.constants import (
@@ -76,8 +76,8 @@ def swebench_report(ds, test_output):
         PASS_TO_PASS: test_spec.PASS_TO_PASS,
     }
     report = get_eval_tests_report(
-        eval_status_map, eval_ref, eval_type=get_eval_type(test_spec)
-    )
+        eval_status_map, eval_ref)#, eval_type=get_eval_type(test_spec)
+#    )
     return report
 
 
